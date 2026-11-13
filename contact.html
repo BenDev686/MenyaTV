@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0F2160">
+    <title>Contact · Menya Plus TV</title>
+    <meta name="description" content="Contactez la rédaction de Menya Plus TV.">
+    <link rel="icon" href="images/logo.jpg">
+    <meta property="og:site_name" content="Menya Plus TV">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@menyaplustv">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body data-nav="contact.html">
+    <header>
+        <div class="bar"><a class="brand" href="index.html"><img src="images/logo.jpg"
+                    alt="Logo Menya Plus TV"><span>Menya
+                    Plus TV</span></a>
+            <nav aria-label="Menu principal">
+                <ul>
+                    <li><a href="actualites.html">Actualités</a></li>
+                    <li><a href="secteur-politique.html">Politique</a></li>
+                    <li><a href="secteur-economie.html">Économie</a></li>
+                    <li><a href="secteur-education.html">Éducation</a></li>
+                    <li><a href="secteur-sante.html">Santé</a></li>
+                    <li><a href="secteur-culture.html">Culture</a></li>
+                    <li><a href="secteur-societe.html">Société</a></li>
+                    <li><a href="secteur-environnement.html">Environnement</a></li>
+                    <li><a href="secteur-sport.html">Sport</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="publication.html">Publication</a></li>
+                </ul>
+            </nav>
+            <a class="live-pill" href="direct.html">Regarder le direct</a>
+            <button class="menu-btn" id="menu" aria-expanded="false">Menu</button>
+        </div>
+    </header>
+    <main>
+        <section class="pagehead">
+            <div class="wrap">
+                <h1>Contactez-nous</h1>
+                <p>Une information, un sujet à proposer, un partenariat ? Écrivez-nous.</p>
+            </div>
+        </section>
+        <section class="" id="">
+            <div class="wrap">
+                <div class="two">
+                    <div class="prose">
+                        <p><strong>E-mail :</strong> <a href="mailto:menyaplustv@gmail.com">menyaplustv@gmail.com</a>
+                        </p>
+                        <p><strong>Téléphone / WhatsApp :</strong> <a href="tel:+25779514450">+257 79 51 44 50</a> · <a
+                                href="https://wa.me/25779514450" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                        </p>
+                        <p><strong>Adresse :</strong> Coopérative KIRA BURUNDI (COKIBU), Gitega, Burundi</p>
+                        <p><strong>Réseaux sociaux :</strong> <span class="snrow" id="contact-social"><a class="sn"
+                                    href="https://www.facebook.com/profile.php?id=61593883538607" target="_blank"
+                                    rel="noopener noreferrer">Facebook</a><a class="sn"
+                                    href="https://youtube.com/@menyaplustv-p2x" target="_blank"
+                                    rel="noopener noreferrer">YouTube</a><a class="sn" href="https://x.com/menyaplustv"
+                                    target="_blank" rel="noopener noreferrer">X</a></span></p>
+                        <p>Pour un conseil, une alerte ou un sujet de reportage, précisez le secteur concerné.</p>
+                    </div>
+                    <form data-form="Contact" novalidate>
+                        <div><label for="nom">Nom</label><input id="nom" name="nom" type="text" autocomplete="name"
+                                maxlength="80" required></div>
+                        <div><label for="email">E-mail</label><input id="email" name="email" type="email"
+                                autocomplete="email" maxlength="120" required>
+                        </div>
+                        <div><label for="sujet">Sujet</label><select id="sujet" name="sujet" required>
+                                <option value="">Choisissez un sujet</option>
+                                <option>Proposer un sujet</option>
+                                <option>Question sur un programme</option>
+                                <option>Rejoindre l'équipe</option>
+                                <option>Problème technique</option>
+                                <option>Autre</option>
+                            </select></div>
+                        <div><label for="message">Message</label><textarea id="message" name="message" rows="4"
+                                maxlength="2000" required></textarea></div><button class="send" type="submit">Envoyer le
+                            message</button>
+                        <p class="msg" role="status"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <div><strong>Menya Plus TV</strong><br>Informer · Éclairer · Développer</div>
+            <div class="flinks"><a href="publicite.html">Publicité</a><a href="mentions-legales.html">Mentions
+                    légales</a><a href="contact.html">Contact</a></div>
+            <div>© <span id="y"></span> Menya Plus TV. Tous droits réservés.</div>
+            <p class="credit" id="credit"></p>
+        </div>
+    </footer>
+
+    <script src="scripts/data.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+
+</html>

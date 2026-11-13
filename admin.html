@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="description" content="Une actualité de Menya Plus TV.">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0F2160">
+    <title>Publication · Menya Plus TV</title>
+    <link rel="icon" href="images/logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+    <link rel="stylesheet" href="styles/style.css">
+
+    <style>
+        .admin{display:grid;gap:20px;max-width:820px}
+        .admin .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .admin .hint{font-size:.92rem;margin:10px 0}
+        .admin summary{cursor:pointer}
+        .admin .chk{display:flex;gap:8px;align-items:center;margin:10px 0;font-weight:400}
+        .admin .chk input{width:auto}
+        .admin #prev{max-width:240px;border-radius:8px;margin:8px 0}
+        .admin .row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+        .admin .row:first-child{border-top:0}
+        .admin .row small{display:block;color:#5b6475}
+        .admin .del{background:none;border:1px solid #b3261e;color:#b3261e;border-radius:8px;padding:6px 12px;cursor:pointer}
+        .admin .del:hover{background:#b3261e;color:#fff}
+        @media(max-width:600px){.admin .grid2{grid-template-columns:1fr}}
+            .admin .who{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+        .admin .secs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+        .admin .secs .chip{cursor:pointer}
+        .admin .step{font-size:.85rem;font-weight:700;color:#5b6475;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
+        .admin .out{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+    </style>
+</head>
+
+<body data-nav="publication.html">
+    <header>
+        <div class="bar"><a class="brand" href="index.html"><img src="images/logo.jpg"
+                    alt="Logo Menya Plus TV"><span>Menya
+                    Plus TV</span></a>
+            <nav aria-label="Menu principal">
+                <ul>
+                    <li><a href="actualites.html">Actualités</a></li>
+                    <li><a href="secteur-politique.html">Politique</a></li>
+                    <li><a href="secteur-economie.html">Économie</a></li>
+                    <li><a href="secteur-education.html">Éducation</a></li>
+                    <li><a href="secteur-sante.html">Santé</a></li>
+                    <li><a href="secteur-culture.html">Culture</a></li>
+                    <li><a href="secteur-societe.html">Société</a></li>
+                    <li><a href="secteur-environnement.html">Environnement</a></li>
+                    <li><a href="secteur-sport.html">Sport</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="publication.html">Publication</a></li>
+                </ul>
+            </nav>
+            <a class="live-pill" href="direct.html">Regarder le direct</a>
+            <button class="menu-btn" id="menu" aria-expanded="false">Menu</button>
+        </div>
+    </header>
+    <main>
+        <section class="pagehead">
+            <div class="wrap">
+                <h1>Tableau de bord</h1>
+            </div>
+        </section>
+        <section>
+            <div class="wrap admin">
+                <p id="gate">Vérification de la session…</p>
+                <div id="app" hidden>
+                    <div class="box who">
+                        <span>Connecté : <strong id="me"></strong> · jeton <code id="tk"></code></span>
+                        <span>
+                            <button class="out" id="chg" type="button">Remplacer le jeton</button>
+                            <button class="out" id="logout" type="button">Se déconnecter</button>
+                        </span>
+                    </div>
+
+                    <div class="box">
+                        <p class="step">Ajouter · Étape 1</p>
+                        <h2>Choisissez votre secteur de travail</h2>
+                        <div class="secs" id="secs" role="group" aria-label="Secteur de travail"></div>
+                        <p id="secnote" class="hint"></p>
+                    </div>
+
+                    <form id="f" class="box" novalidate hidden>
+                        <p class="step">Ajouter · Étape 2</p>
+                        <h2>Nouvelle publication — <span id="cursec"></span></h2>
+                        <div><label for="author">Nom affiché sous la publication</label><input id="author" maxlength="80"></div>
+                        <div><label for="title">Titre</label><input id="title" maxlength="160" required></div>
+                        <div><label for="txt">Texte <small>(séparez les paragraphes par une ligne vide)</small></label>
+                            <textarea id="txt" rows="9" maxlength="20000" required></textarea></div>
+                        <div><label for="img">Image <small>(facultative, redimensionnée automatiquement)</small></label>
+                            <input id="img" type="file" accept="image/*"></div>
+                        <img id="prev" alt="" hidden>
+                        <button class="send" type="submit" id="go">Publier</button>
+                        <p class="msg" id="msg" role="status"></p>
+                    </form>
+
+                    <form id="ef" class="box" novalidate hidden>
+                        <p class="step">Modifier</p>
+                        <h2>Modifier la publication</h2>
+                        <div class="grid2">
+                            <div><label for="es">Secteur</label><select id="es"></select></div>
+                            <div><label for="eauthor">Nom affiché</label><input id="eauthor" maxlength="80"></div>
+                        </div>
+                        <div><label for="etitle">Titre</label><input id="etitle" maxlength="160" required></div>
+                        <div><label for="etxt">Texte <small>(séparez les paragraphes par une ligne vide)</small></label>
+                            <textarea id="etxt" rows="9" maxlength="20000" required></textarea></div>
+                        <div id="ecurbox" hidden>
+                            <label>Image actuelle</label>
+                            <img id="ecur" alt="" style="max-width:240px;border-radius:8px;display:block;margin:6px 0">
+                            <label class="chk"><input type="checkbox" id="edelimg"> Supprimer cette image</label>
+                        </div>
+                        <div><label for="eimg">Remplacer l'image <small>(facultatif)</small></label>
+                            <input id="eimg" type="file" accept="image/*"></div>
+                        <button class="send" type="submit" id="esave">Enregistrer les modifications</button>
+                        <button class="out" type="button" id="ecancel">Annuler</button>
+                        <p class="msg" id="emsg" role="status"></p>
+                    </form>
+
+                    <div class="box">
+                        <h2>Publications du site</h2>
+                        <p class="hint" id="rule"></p>
+                        <div id="list"><p>Chargement…</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <div><strong>Menya Plus TV</strong><br>Informer · Éclairer · Développer</div>
+            <div class="flinks"><a href="publicite.html">Publicité</a><a href="mentions-legales.html">Mentions
+                    légales</a><a href="contact.html">Contact</a></div>
+            <div>© <span id="y"></span> Menya Plus TV. Tous droits réservés.</div>
+            <p class="credit" id="credit"></p>
+        </div>
+    </footer>
+
+    <script src="scripts/data.js"></script>
+    <script src="scripts/app.js"></script>
+    <script src="scripts/gh.js"></script>
+    <script>
+        (async () => {
+            const $ = id => document.getElementById(id), { esc, today, cfg } = GH;
+            /* true : tout administrateur peut modifier et supprimer TOUTES les publications.
+               false : chacun ne gère que les siennes (les anciennes actualités sans auteur restent modifiables par tous). */
+            const EDIT_ALL = false;
+            const say = (id, t, err) => { $(id).textContent = t; $(id).className = "msg" + (err ? " error" : ""); };
+            let me = null, sector = "", list = [], editing = null;
+
+            /* accès réservé : sans connexion valide, retour à la page de connexion */
+            try { if (!GH.tok() || !cfg.owner || !cfg.repo) throw 0; me = await GH.verify(); }
+            catch { GH.logout(); location.replace("publication.html"); return; }
+            $("gate").hidden = true; $("app").hidden = false;
+            $("me").textContent = me.name + " (@" + me.login + ")";
+            $("author").value = me.name;
+            $("tk").textContent = "••••" + GH.tok().slice(-4) + (GH.remembered() ? " (mémorisé)" : " (cette session)");
+            $("logout").onclick = () => { GH.logout(); location.replace("publication.html"); };
+            $("chg").onclick = async () => {
+                const t = (prompt("Collez le nouveau jeton GitHub :") || "").trim(); if (!t) return;
+                const old = GH.tok(), rem = GH.remembered();
+                GH.setToken(t, rem);
+                try { await GH.verify(); location.reload(); }
+                catch (err) { GH.setToken(old, rem); alert(err.message + " L'ancien jeton est conservé."); }
+            };
+            $("rule").textContent = EDIT_ALL ? "Vous pouvez modifier et supprimer toutes les publications."
+                : "Vous pouvez modifier et supprimer uniquement vos propres publications.";
+            const canEdit = a => EDIT_ALL || !a.by || a.by === me.login;
+
+            /* ---- secteur de travail ---- */
+            $("secs").innerHTML = SECTORS.map(s => `<button type="button" class="chip" data-s="${s.id}" aria-pressed="false">${esc(s.name)}</button>`).join("");
+            $("es").innerHTML = SECTORS.map(s => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+            const pick = id => {
+                sector = id;
+                $("secs").querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === id));
+                $("f").hidden = !id; $("cursec").textContent = id ? S[id] : "";
+                $("secnote").textContent = id ? "Secteur choisi : " + S[id] + ". Cliquez sur un autre secteur pour en changer." : "Aucun secteur choisi : le formulaire reste verrouillé.";
+            };
+            pick("");
+            $("secs").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) pick(b.dataset.s); });
+            $("img").onchange = e => { const f = e.target.files[0]; $("prev").hidden = !f; if (f) $("prev").src = URL.createObjectURL(f); };
+
+            /* ---- liste ---- */
+            const render = () => {
+                $("list").innerHTML = list.length ? list.slice().sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id)).map(a =>
+                    `<div class="row"><div><strong>${esc(a.t)}</strong><small>${esc(S[a.s] || a.s)} · ${esc(a.date)}${a.author ? " · " + esc(a.author) : ""}</small></div>
+                    <div><a href="actualite.html?id=${encodeURIComponent(a.id)}" target="_blank" rel="noopener">Voir</a>${canEdit(a)
+                        ? ` · <button class="out" data-edit="${esc(a.id)}" type="button">Modifier</button> <button class="del" data-del="${esc(a.id)}" type="button">Supprimer</button>`
+                        : ' · <small style="display:inline">publiée par un autre administrateur</small>'}</div></div>`).join("")
+                    : "<p>Aucune publication pour le moment.</p>";
+            };
+            const refresh = async () => { try { list = (await GH.readJson()).list; render(); } catch (e) { $("list").innerHTML = "<p>" + esc(e.message) + "</p>"; } };
+            refresh();
+
+            /* ---- ajouter ---- */
+            $("f").addEventListener("submit", async e => {
+                e.preventDefault();
+                if (!sector) return say("msg", "Choisissez d'abord un secteur de travail.", true);
+                const t = $("title").value.trim(), txt = $("txt").value.trim();
+                if (!t || !txt) return say("msg", "Le titre et le texte sont obligatoires.", true);
+                $("go").disabled = true; say("msg", "Publication en cours…");
+                try {
+                    const id = Date.now().toString(36);
+                    const item = { id, s: sector, t, date: today(), txt, by: me.login, author: $("author").value.trim() || me.name };
+                    const file = $("img").files[0];
+                    if (file) { const path = `images/actualites/${id}.jpg`; await GH.putFile(path, await GH.resize(file), "Publication de @" + me.login + " : image « " + t + " »"); item.img = path; }
+                    const { list: cur, sha } = await GH.readJson();
+                    cur.unshift(item);
+                    await GH.writeJson(cur, sha, "Publication de @" + me.login + " (" + S[sector] + ") : " + t);
+                    $("title").value = ""; $("txt").value = ""; $("img").value = ""; $("prev").hidden = true;
+                    list = cur; render();
+                    say("msg", "Publication en ligne ✓ Elle sera visible sur le site dans environ une minute.");
+                } catch (err) { say("msg", err.message || "Échec de la publication.", true); }
+                $("go").disabled = false;
+            });
+
+            /* ---- modifier / supprimer ---- */
+            const closeEdit = () => { editing = null; $("ef").hidden = true; $("eimg").value = ""; $("edelimg").checked = false; say("emsg", ""); };
+            $("ecancel").onclick = closeEdit;
+            $("list").addEventListener("click", async e => {
+                const be = e.target.closest("[data-edit]"), bd = e.target.closest("[data-del]");
+                if (be) {
+                    const a = list.find(x => x.id === be.dataset.edit); if (!a || !canEdit(a)) return;
+                    editing = a.id;
+                    $("es").value = a.s; $("eauthor").value = a.author || ""; $("etitle").value = a.t; $("etxt").value = a.txt || "";
+                    $("ecurbox").hidden = !a.img; if (a.img) $("ecur").src = a.img;
+                    $("edelimg").checked = false; $("eimg").value = ""; say("emsg", "");
+                    $("ef").hidden = false; $("ef").scrollIntoView({ behavior: "smooth", block: "start" });
+                } else if (bd) {
+                    if (!confirm("Supprimer cette publication ? Elle disparaîtra du site.")) return;
+                    try {
+                        const { list: cur, sha } = await GH.readJson();
+                        const it = cur.find(a => a.id === bd.dataset.del);
+                        if (!it) throw new Error("Cette publication n'existe plus.");
+                        if (!canEdit(it)) throw new Error("Vous ne pouvez supprimer que vos propres publications.");
+                        await GH.writeJson(cur.filter(a => a.id !== it.id), sha, "Publication supprimée par @" + me.login + " : " + it.t);
+                        if (it.img) await GH.removeFile(it.img, "Suppression de l'image d'une publication");
+                        if (editing === it.id) closeEdit();
+                        list = cur.filter(a => a.id !== it.id); render();
+                        say("msg", "Publication supprimée ✓");
+                    } catch (err) { alert(err.message || "Échec de la suppression."); }
+                }
+            });
+            $("ef").addEventListener("submit", async e => {
+                e.preventDefault();
+                const t = $("etitle").value.trim(), txt = $("etxt").value.trim();
+                if (!t || !txt) return say("emsg", "Le titre et le texte sont obligatoires.", true);
+                $("esave").disabled = true; say("emsg", "Enregistrement…");
+                try {
+                    const { list: cur, sha } = await GH.readJson();
+                    const it = cur.find(a => a.id === editing);
+                    if (!it) throw new Error("Cette publication n'existe plus.");
+                    if (!canEdit(it)) throw new Error("Vous ne pouvez modifier que vos propres publications.");
+                    const old = it.img, file = $("eimg").files[0];
+                    it.s = $("es").value; it.t = t; it.txt = txt; it.edited = today();
+                    if ($("eauthor").value.trim()) it.author = $("eauthor").value.trim();
+                    if (file) { const path = `images/actualites/${it.id}-${Date.now().toString(36)}.jpg`; await GH.putFile(path, await GH.resize(file), "Image modifiée par @" + me.login + " : " + t); it.img = path; }
+                    else if ($("edelimg").checked) delete it.img;
+                    await GH.writeJson(cur, sha, "Publication modifiée par @" + me.login + " : " + t);
+                    if (old && it.img !== old) await GH.removeFile(old, "Ancienne image remplacée");
+                    list = cur; render(); closeEdit(); say("msg", "Modifications enregistrées ✓ Visibles sur le site dans environ une minute.");
+                } catch (err) { say("emsg", err.message || "Échec de l'enregistrement.", true); }
+                $("esave").disabled = false;
+            });
+        })();
+    </script>
+</body>
+
+</html>

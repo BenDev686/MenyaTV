@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="description" content="Une actualité de Menya Plus TV.">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0F2160">
+    <title>Publication · Menya Plus TV</title>
+    <link rel="icon" href="images/logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+    <link rel="stylesheet" href="styles/style.css">
+
+    <style>
+        .admin{display:grid;gap:20px;max-width:820px}
+        .admin .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .admin .hint{font-size:.92rem;margin:10px 0}
+        .admin summary{cursor:pointer}
+        .admin .chk{display:flex;gap:8px;align-items:center;margin:10px 0;font-weight:400}
+        .admin .chk input{width:auto}
+        .admin #prev{max-width:240px;border-radius:8px;margin:8px 0}
+        .admin .row{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+        .admin .row:first-child{border-top:0}
+        .admin .row small{display:block;color:#5b6475}
+        .admin .del{background:none;border:1px solid #b3261e;color:#b3261e;border-radius:8px;padding:6px 12px;cursor:pointer}
+        .admin .del:hover{background:#b3261e;color:#fff}
+        @media(max-width:600px){.admin .grid2{grid-template-columns:1fr}}
+            .admin .who{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+        .admin .secs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+        .admin .secs .chip{cursor:pointer}
+        .admin .step{font-size:.85rem;font-weight:700;color:#5b6475;text-transform:uppercase;letter-spacing:.04em;margin:0 0 4px}
+        .admin .out{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+    </style>
+</head>
+
+<body data-nav="publication.html">
+    <header>
+        <div class="bar"><a class="brand" href="index.html"><img src="images/logo.jpg"
+                    alt="Logo Menya Plus TV"><span>Menya
+                    Plus TV</span></a>
+            <nav aria-label="Menu principal">
+                <ul>
+                    <li><a href="actualites.html">Actualités</a></li>
+                    <li><a href="secteur-politique.html">Politique</a></li>
+                    <li><a href="secteur-economie.html">Économie</a></li>
+                    <li><a href="secteur-education.html">Éducation</a></li>
+                    <li><a href="secteur-sante.html">Santé</a></li>
+                    <li><a href="secteur-culture.html">Culture</a></li>
+                    <li><a href="secteur-societe.html">Société</a></li>
+                    <li><a href="secteur-environnement.html">Environnement</a></li>
+                    <li><a href="secteur-sport.html">Sport</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="publication.html">Publication</a></li>
+                </ul>
+            </nav>
+            <a class="live-pill" href="direct.html">Regarder le direct</a>
+            <button class="menu-btn" id="menu" aria-expanded="false">Menu</button>
+        </div>
+    </header>
+    <main>
+        <section class="pagehead">
+            <div class="wrap">
+                <h1>Publication</h1>
+            </div>
+        </section>
+        <section>
+            <div class="wrap admin">
+                <form id="login" class="box" novalidate>
+                    <h2>Connexion administrateur</h2>
+                    <p class="hint">Pour publier, connectez-vous avec votre compte GitHub d'administrateur du site. Collez
+                        votre jeton d'accès personnel (permission <strong>Contents : Read and write</strong> sur ce
+                        dépôt). Un compte sans droits d'écriture est refusé. Créez-le avec une durée de validité longue (jusqu'à 1 an) : vous n'aurez à le saisir qu'une fois par appareil. Une fois connecté, vous accédez au tableau de
+                        bord où vous pouvez ajouter, modifier et supprimer vos publications.</p>
+                    <div><label for="token">Jeton d'accès</label><input id="token" type="password" autocomplete="off" required></div>
+                    <label class="chk"><input type="checkbox" id="remember" checked> Rester connecté sur cet appareil (le jeton est mémorisé, plus besoin de le retaper)</label>
+                    <details>
+                        <summary>Paramètres du dépôt</summary>
+                        <div class="grid2">
+                            <div><label for="owner">Compte GitHub du site</label><input id="owner" autocomplete="off"></div>
+                            <div><label for="repo">Dépôt</label><input id="repo" autocomplete="off"></div>
+                            <div><label for="branch">Branche</label><input id="branch" autocomplete="off"></div>
+                        </div>
+                    </details>
+                    <button class="send" type="submit" id="loginbtn">Se connecter</button>
+                    <p class="msg" id="lmsg" role="status"></p>
+                </form>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <div><strong>Menya Plus TV</strong><br>Informer · Éclairer · Développer</div>
+            <div class="flinks"><a href="publicite.html">Publicité</a><a href="mentions-legales.html">Mentions
+                    légales</a><a href="contact.html">Contact</a></div>
+            <div>© <span id="y"></span> Menya Plus TV. Tous droits réservés.</div>
+            <p class="credit" id="credit"></p>
+        </div>
+    </footer>
+
+    <script src="scripts/data.js"></script>
+    <script src="scripts/app.js"></script>
+    <script src="scripts/gh.js"></script>
+    <script>
+        (() => {
+            const $ = id => document.getElementById(id), C = GH.cfg;
+            const say = (t, err) => { $("lmsg").textContent = t; $("lmsg").className = "msg" + (err ? " error" : ""); };
+            const go = () => location.replace("admin.html");
+            $("owner").value = C.owner || ""; $("repo").value = C.repo || ""; $("branch").value = C.branch || "main";
+
+            /* déjà connecté : direction le tableau de bord */
+            if (GH.tok() && C.owner && C.repo) {
+                say("Vérification de la session…");
+                GH.verify().then(go).catch(() => { GH.logout(); say("Session expirée : reconnectez-vous.", true); });
+            }
+
+            $("login").addEventListener("submit", async e => {
+                e.preventDefault();
+                const t = $("token").value.trim(), o = $("owner").value.trim(), r = $("repo").value.trim();
+                if (!t || !o || !r) { if (!o || !r) $("login").querySelector("details").open = true; return say("Jeton, compte et dépôt sont obligatoires.", true); }
+                GH.saveCfg({ owner: o, repo: r, branch: $("branch").value.trim() || "main" });
+                GH.setToken(t, $("remember").checked);
+                $("loginbtn").disabled = true; say("Vérification…");
+                try { await GH.verify(); go(); }
+                catch (err) { GH.logout(); say(err.message, true); $("loginbtn").disabled = false; }
+            });
+        })();
+    </script>
+</body>
+
+</html>

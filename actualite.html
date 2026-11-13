@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="description" content="Une actualité de Menya Plus TV.">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0F2160">
+    <title>Actualité · Menya Plus TV</title>
+    <link rel="icon" href="images/logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body data-nav="actualite.html">
+    <header>
+        <div class="bar"><a class="brand" href="index.html"><img src="images/logo.jpg"
+                    alt="Logo Menya Plus TV"><span>Menya
+                    Plus TV</span></a>
+            <nav aria-label="Menu principal">
+                <ul>
+                    <li><a href="actualites.html">Actualités</a></li>
+                    <li><a href="secteur-politique.html">Politique</a></li>
+                    <li><a href="secteur-economie.html">Économie</a></li>
+                    <li><a href="secteur-education.html">Éducation</a></li>
+                    <li><a href="secteur-sante.html">Santé</a></li>
+                    <li><a href="secteur-culture.html">Culture</a></li>
+                    <li><a href="secteur-societe.html">Société</a></li>
+                    <li><a href="secteur-environnement.html">Environnement</a></li>
+                    <li><a href="secteur-sport.html">Sport</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="publication.html">Publication</a></li>
+                </ul>
+            </nav>
+            <a class="live-pill" href="direct.html">Regarder le direct</a>
+            <button class="menu-btn" id="menu" aria-expanded="false">Menu</button>
+        </div>
+    </header>
+    <main>
+        <section class="pagehead article-head">
+            <div class="wrap">
+                <p class="crumbs" id="crumbs"><a href="index.html">Accueil</a></p>
+                <h1 id="atitle">Chargement…</h1>
+                <p class="meta" id="ameta"></p>
+            </div>
+        </section>
+        <section>
+            <div class="wrap">
+                <article class="article" id="abody"></article>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <div><strong>Menya Plus TV</strong><br>Informer · Éclairer · Développer</div>
+            <div class="flinks"><a href="publicite.html">Publicité</a><a href="mentions-legales.html">Mentions
+                    légales</a><a href="contact.html">Contact</a></div>
+            <div>© <span id="y"></span> Menya Plus TV. Tous droits réservés.</div>
+            <p class="credit" id="credit"></p>
+        </div>
+    </footer>
+
+    <script src="scripts/data.js"></script>
+    <script src="scripts/app.js"></script>
+    <script>
+        (async () => {
+            const x = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+            const id = new URLSearchParams(location.search).get("id");
+            let item = null;
+            try { const r = await fetch("actualites.json", { cache: "no-cache" }); item = (await r.json()).find(a => a.id === id); } catch { }
+            if (!item) {
+                $("atitle").textContent = "Actualité introuvable";
+                $("abody").innerHTML = '<p>Cette actualité n\'existe plus ou le lien est incorrect.</p><a class="back" href="index.html">Retour à l\'accueil</a>';
+                return;
+            }
+            const name = (S && S[item.s]) || "Actualités", page = "secteur-" + item.s + ".html";
+            document.title = item.t + " · Menya Plus TV";
+            $("atitle").textContent = item.t;
+            $("crumbs").innerHTML = '<a href="index.html">Accueil</a> / <a href="' + page + '">' + x(name) + '</a>';
+            $("ameta").innerHTML = (item.author ? 'Par ' + x(item.author) : 'Par la rédaction de Menya Plus TV') + ' · <time datetime="' + x(item.date) + '">' +
+                new Date(item.date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) + '</time>';
+            const paras = String(item.txt || "").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map((p, i) => '<p' + (i === 0 ? ' class="lead"' : '') + '>' + x(p).replace(/\n/g, "<br>") + '</p>').join("");
+            $("abody").innerHTML = (item.img ? '<figure><img src="' + x(item.img) + '" alt="' + x(item.t) + '"></figure>' : '') + paras +
+                '<a class="back" href="' + page + '">Retour à ' + x(name) + '</a>';
+            document.querySelectorAll('nav a').forEach(l => l.getAttribute("href") === page && l.setAttribute("aria-current", "page"));
+        })();
+    </script>
+</body>
+
+</html>

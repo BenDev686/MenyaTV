@@ -32,6 +32,7 @@
                     <li><a href="secteur-environnement.html">Environnement</a></li>
                     <li><a href="secteur-sport.html">Sport</a></li>
                     <li><a href="contact.html">Contact</a></li>
+                    <li><a href="abonnement.html">S'abonner</a></li>
                     <li><a href="publication.html">Publication</a></li>
                 </ul>
             </nav>
@@ -64,27 +65,37 @@
     </footer>
 
     <script src="scripts/data.js"></script>
+    <script src="scripts/lang-data.js"></script>
+    <script src="scripts/lang.js"></script>
     <script src="scripts/app.js"></script>
+    <script src="scripts/rich.js"></script>
     <script>
         (async () => {
             const x = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
             const id = new URLSearchParams(location.search).get("id");
+            const langName = c => (LANGS.find(l => l.c === c) || { n: c }).n;
             let item = null;
             try { const r = await fetch("actualites.json", { cache: "no-cache" }); item = (await r.json()).find(a => a.id === id); } catch { }
             if (!item) {
-                $("atitle").textContent = "Actualité introuvable";
-                $("abody").innerHTML = '<p>Cette actualité n\'existe plus ou le lien est incorrect.</p><a class="back" href="index.html">Retour à l\'accueil</a>';
+                $("atitle").textContent = T("Actualité introuvable");
+                $("abody").innerHTML = "<p>" + T("Cette actualité n'existe plus ou le lien est incorrect.") + '</p><a class="back" href="index.html">' + T("Retour à l'accueil") + "</a>";
                 return;
             }
-            const name = (S && S[item.s]) || "Actualités", page = "secteur-" + item.s + ".html";
-            document.title = item.t + " · Menya Plus TV";
-            $("atitle").textContent = item.t;
-            $("crumbs").innerHTML = '<a href="index.html">Accueil</a> / <a href="' + page + '">' + x(name) + '</a>';
-            $("ameta").innerHTML = (item.author ? 'Par ' + x(item.author) : 'Par la rédaction de Menya Plus TV') + ' · <time datetime="' + x(item.date) + '">' +
-                new Date(item.date + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) + '</time>';
-            const paras = String(item.txt || "").split(/\n\s*\n/).map(p => p.trim()).filter(Boolean).map((p, i) => '<p' + (i === 0 ? ' class="lead"' : '') + '>' + x(p).replace(/\n/g, "<br>") + '</p>').join("");
-            $("abody").innerHTML = (item.img ? '<figure><img src="' + x(item.img) + '" alt="' + x(item.t) + '"></figure>' : '') + paras +
-                '<a class="back" href="' + page + '">Retour à ' + x(name) + '</a>';
+            const v = I18N.pick(item);   /* version dans la langue choisie, sinon version principale */
+            const name = (S && S[item.s]) || T("Actualités"), page = "secteur-" + item.s + ".html";
+            document.title = v.t + " · Menya Plus TV";
+            $("atitle").textContent = v.t;
+            $("crumbs").innerHTML = '<a href="index.html">' + T("Accueil") + '</a> / <a href="' + page + '">' + x(name) + '</a>';
+            $("ameta").innerHTML = (item.author ? T("Par {a}", { a: x(item.author) }) : T("Par la rédaction de Menya Plus TV")) + ' · <time datetime="' + x(item.date) + '">' + fmtDate(item.date) + '</time>';
+            const body = v.html ? Rich.render(v.html) : Rich.render(Rich.fromText(item.txt));
+            const w = Math.min(100, Math.max(10, parseInt(item.imgw, 10) || 100));
+            const cover = item.img && !item.cardonly ? '<figure style="width:' + w + '%;margin:24px auto"><img src="' + x(item.img) + '" alt="' + x(v.t) + '"></figure>' : '';
+            /* langue : avertissement si l'article n'existe pas dans la langue choisie + liens vers les autres versions */
+            const codes = [item.lang || "fr", ...Object.keys(item.tr || {}).filter(c => item.tr[c] && item.tr[c].t)].filter(c => c !== LANG);
+            const notice = v.translated ? "" : '<p class="notice">' + T("Cet article n'est disponible qu'en {l}.", { l: langName(v.lang) }) + "</p>";
+            const avail = codes.length ? '<p class="avail">' + T("Lire cet article en :") + " " + codes.map(c => '<a href="#" data-lang="' + c + '">' + langName(c) + "</a>").join(" · ") + "</p>" : "";
+            $("abody").innerHTML = notice + avail + cover + body + '<a class="back" href="' + page + '">' + T("Retour à {s}", { s: x(name) }) + '</a>';
+            $("abody").querySelectorAll("[data-lang]").forEach(l => l.addEventListener("click", e => { e.preventDefault(); I18N.set(l.dataset.lang); }));
             document.querySelectorAll('nav a').forEach(l => l.getAttribute("href") === page && l.setAttribute("aria-current", "page"));
         })();
     </script>

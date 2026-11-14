@@ -1406,3 +1406,80 @@ select[aria-invalid=true] {
         flex-wrap: wrap
     }
 }
+
+
+/* ===== Articles : listes numérotées, liens, intertitres ===== */
+.article ol { padding-left: 22px; margin-bottom: 16px }
+.article h3 { margin: 24px 0 8px }
+.article p a, .article li a { text-decoration: underline; text-underline-offset: 2px }
+
+/* ===== Éditeur d'articles (page Admin) ===== */
+.re-bar { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px; border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; background: #f3f5fa }
+.re-bar button, .re-al button { font: inherit; font-size: .9rem; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer }
+.re-bar button:hover, .re-al button:hover, .re-al button[aria-pressed="true"] { background: #fff4d6; border-color: #f5a800 }
+.re-panel { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-bottom: 0; background: #fffaf0; font-size: .92rem }
+.re-panel label { display: flex; gap: 6px; align-items: center; font-weight: 400; margin: 0 }
+.re-panel input[type=text] { width: 190px; padding: 5px 8px }
+.re-panel input[type=range] { width: 140px; padding: 0 }
+.re-al { display: inline-flex; gap: 4px }
+.re-panel .del { background: none; border: 1px solid #b3261e; color: #b3261e; border-radius: 8px; padding: 5px 10px; cursor: pointer }
+.re-surface { min-height: 320px; max-height: 70vh; overflow: auto; padding: 14px 16px; border: 1px solid var(--line); border-radius: 0 0 10px 10px; background: #fff; line-height: 1.6 }
+.re-surface:focus { outline: 2px solid #f5a800; outline-offset: -1px }
+.re-surface p, .re-surface ul, .re-surface ol { margin: 0 0 14px }
+.re-surface ul, .re-surface ol { padding-left: 24px }
+.re-surface h2 { margin: 22px 0 8px }
+.re-surface a { color: #1f4fbf; text-decoration: underline }
+.re-surface figure { margin: 24px auto; cursor: pointer }
+.re-surface figure img { width: 100%; height: auto; border-radius: 10px; display: block }
+.re-surface figure.sel { outline: 3px solid #f5a800; outline-offset: 3px }
+.re-surface figcaption { font-size: .9rem; color: #5b6475; margin-top: 8px; min-height: 1.2em }
+.re-surface figcaption:empty::before { content: attr(data-ph); color: #9aa3b5 }
+.re-modal { position: fixed; inset: 0; background: rgba(15, 33, 96, .45); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 16px }
+.re-modal[hidden] { display: none }
+.re-box { background: #fff; border-radius: 14px; padding: 20px; width: min(460px, 100%); display: grid; gap: 10px }
+.re-box h3 { margin: 0 }
+.re-box label { display: grid; gap: 4px; font-weight: 600 }
+.re-box label[hidden] { display: none }
+.re-err { color: #b3261e; margin: 0; min-height: 1.2em }
+
+/* l'attribut hidden doit toujours masquer l'élément (même s'il a un display défini) */
+[hidden] { display: none !important }
+
+
+/* ===== Sélecteur de langue ===== */
+.lang { margin-left: 8px; display: flex; align-items: center }
+.lang select { font: inherit; font-weight: 600; font-size: .92rem; color: var(--navy, #0f2160); background: #fff; border: 1px solid var(--line, #dfe3ee); border-radius: 999px; padding: 7px 12px; cursor: pointer }
+.lang select:focus-visible { outline: 3px solid #f5a800; outline-offset: 2px }
+
+
+/* ===== Article : avertissement de langue, autres versions ===== */
+.notice { background: #fff4d6; border-left: 4px solid #f5a800; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px }
+.avail { margin-bottom: 18px; font-size: .95rem }
+
+/* ===== Abonnement ===== */
+.chk { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; margin: 8px 0 }
+.chk input { width: auto; margin-top: 4px }
+.chk-grid { border: 1px solid var(--line, #dfe3ee); border-radius: 10px; padding: 10px 14px; margin: 10px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px }
+.chk-grid legend { font-weight: 600; padding: 0 6px; grid-column: 1 / -1 }
+@media(max-width:600px) { .chk-grid { grid-template-columns: 1fr } }
+
+/* ===== Versions linguistiques d'un article (tableau de bord) ===== */
+.lv { border: 1px dashed var(--line, #dfe3ee); border-radius: 10px; padding: 10px 12px 4px; margin: 4px 0 14px; display: grid; gap: 4px }
+.lv select { max-width: 240px }
+
+/* ===== En-tête sur téléphone : logo + « LIVE » + langue + Menu tiennent sur une ligne ===== */
+@media(max-width:600px) {
+    .brand span { display: none }
+    .bar { gap: 8px }
+    .live-pill { font-size: 0; padding: 8px 12px }
+    .live-pill::before { margin-right: 6px }
+    .live-pill::after { content: "LIVE"; font-size: .85rem; font-weight: 700; letter-spacing: .04em }
+    .lang { margin-left: auto }
+    .lang select { font-size: .85rem; padding: 7px 8px }
+    .menu-btn { margin-left: 0; padding: 7px 11px }
+}
+
+/* ===== Mots longs (Kirundi, Kiswahili) : rien ne dépasse de l'écran ===== */
+.hero .wrap > * { min-width: 0 }
+.hero h1 { overflow-wrap: anywhere }
+@media(max-width:600px) { .globe { max-width: 34vw; height: auto } }

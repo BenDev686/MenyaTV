@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0F2160">
+    <title>S'abonner · Menya Plus TV</title>
+    <meta name="description" content="Abonnez-vous à Menya Plus TV : recevez nos actualités par e-mail et suivez nos chaînes.">
+    <link rel="icon" href="images/logo.jpg">
+    <meta property="og:site_name" content="Menya Plus TV">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:site" content="@menyaplustv">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body data-nav="abonnement.html">
+    <header>
+        <div class="bar"><a class="brand" href="index.html"><img src="images/logo.jpg"
+                    alt="Logo Menya Plus TV"><span>Menya
+                    Plus TV</span></a>
+            <nav aria-label="Menu principal">
+                <ul>
+                    <li><a href="actualites.html">Actualités</a></li>
+                    <li><a href="secteur-politique.html">Politique</a></li>
+                    <li><a href="secteur-economie.html">Économie</a></li>
+                    <li><a href="secteur-education.html">Éducation</a></li>
+                    <li><a href="secteur-sante.html">Santé</a></li>
+                    <li><a href="secteur-culture.html">Culture</a></li>
+                    <li><a href="secteur-societe.html">Société</a></li>
+                    <li><a href="secteur-environnement.html">Environnement</a></li>
+                    <li><a href="secteur-sport.html">Sport</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="abonnement.html">S'abonner</a></li>
+                    <li><a href="publication.html">Publication</a></li>
+                </ul>
+            </nav>
+            <a class="live-pill" href="direct.html">Regarder le direct</a>
+            <button class="menu-btn" id="menu" aria-expanded="false">Menu</button>
+        </div>
+    </header>
+    <main>
+        <section class="pagehead">
+            <div class="wrap">
+                <h1>S'abonner</h1>
+                <p>Recevez les actualités de Menya Plus TV et suivez nos chaînes.</p>
+            </div>
+        </section>
+        <section>
+            <div class="wrap">
+                <div class="two">
+                    <form data-form="Abonnement" novalidate>
+                        <h2>Recevoir nos actualités par e-mail</h2>
+                        <div><label for="nom">Nom <small>(facultatif)</small></label><input id="nom" name="nom" type="text"
+                                autocomplete="name" maxlength="80"></div>
+                        <div><label for="email">E-mail</label><input id="email" name="email" type="email"
+                                autocomplete="email" maxlength="120" required></div>
+                        <div><label for="langue">Langue préférée</label><select id="langue" name="langue">
+                                <option value="Français">Français</option>
+                                <option value="Kirundi">Kirundi</option>
+                                <option value="Kiswahili">Kiswahili</option>
+                                <option value="English">English</option>
+                            </select></div>
+                        <fieldset class="chk-grid">
+                            <legend>Secteurs qui vous intéressent <small>(facultatif)</small></legend>
+                            <label class="chk"><input type="checkbox" name="secteurs" value="Politique et gouvernance"> Politique et gouvernance</label>
+                            <label class="chk"><input type="checkbox" name="secteurs" value="Économie et entrepreneuriat"> Économie et entrepreneuriat</label>
+                            <label class="chk"><input type="checkbox" name="secteurs" value="Éducation et jeunesse"> Éducation et jeunesse</label>
+                            <label class="chk"><input type="checkbox" name="secteurs" value="Santé et bien-être"> Santé et bien-être</label>
+                            <label class="chk"><input type="checkbox" name="secteurs" value="Culture et traditions"> Culture et traditions</label>
+                            <label class="chk"><input type="checkbox" name="secteurs" value="Société et famille"> Société et famille</label>
+                            <label class="chk"><input type="checkbox" name="secteurs" value="Environnement et climat"> Environnement et climat</label>
+                            <label class="chk"><input type="checkbox" name="secteurs" value="Sport et divertissement"> Sport et divertissement</label>
+                        </fieldset>
+                        <label class="chk"><input type="checkbox" name="consentement" value="oui" required> J'accepte de recevoir les actualités de Menya Plus TV par e-mail. Je peux me désabonner à tout moment.</label>
+                        <button class="send" type="submit">S'abonner</button>
+                        <p class="msg" role="status"></p>
+                    </form>
+                    <div class="prose">
+                        <h2>Suivre nos chaînes</h2>
+                        <p>Abonnez-vous à nos chaînes pour ne manquer aucune émission et être alerté des nouvelles vidéos.</p>
+                        <p class="snrow" id="sub-social"></p>
+                        <p>Vous pouvez aussi nous écrire à tout moment depuis la <a href="contact.html">page Contact</a>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap">
+            <div><strong>Menya Plus TV</strong><br>Informer · Éclairer · Développer</div>
+            <div class="flinks"><a href="publicite.html">Publicité</a><a href="mentions-legales.html">Mentions
+                    légales</a><a href="contact.html">Contact</a></div>
+            <div>© <span id="y"></span> Menya Plus TV. Tous droits réservés.</div>
+            <p class="credit" id="credit"></p>
+        </div>
+    </footer>
+
+    <script src="scripts/data.js"></script>
+    <script src="scripts/lang-data.js"></script>
+    <script src="scripts/lang.js"></script>
+    <script src="scripts/app.js"></script>
+</body>
+
+</html>

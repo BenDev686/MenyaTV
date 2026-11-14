@@ -37,7 +37,7 @@
     </style>
 </head>
 
-<body data-nav="publication.html">
+<body data-nav="publication.html" data-fr-only>
     <header>
         <div class="bar"><a class="brand" href="index.html"><img src="images/logo.jpg"
                     alt="Logo Menya Plus TV"><span>Menya
@@ -54,6 +54,7 @@
                     <li><a href="secteur-environnement.html">Environnement</a></li>
                     <li><a href="secteur-sport.html">Sport</a></li>
                     <li><a href="contact.html">Contact</a></li>
+                    <li><a href="abonnement.html">S'abonner</a></li>
                     <li><a href="publication.html">Publication</a></li>
                 </ul>
             </nav>
@@ -90,12 +91,24 @@
                         <p class="step">Ajouter · Étape 2</p>
                         <h2>Nouvelle publication — <span id="cursec"></span></h2>
                         <div><label for="author">Nom affiché sous la publication</label><input id="author" maxlength="80"></div>
+                        <div class="lv">
+                            <label>Langue de la version <small>(★ = langue principale, ✓ = traduction prête)</small></label>
+                            <div class="secs" id="lvbar" role="group" aria-label="Langue de la version"></div>
+                            <label for="mainlang">Langue principale de l'article</label>
+                            <select id="mainlang"><option value="fr">Français</option><option value="rn">Kirundi</option><option value="sw">Kiswahili</option><option value="en">English</option></select>
+                            <p class="hint">Rédigez l'article dans sa langue principale. Pour ajouter une traduction, cliquez sur une autre langue puis saisissez son titre et son contenu. Chaque lecteur voit la version de sa langue, sinon la version principale.</p>
+                        </div>
                         <div><label for="title">Titre</label><input id="title" maxlength="160" required></div>
-                        <div><label for="txt">Texte <small>(séparez les paragraphes par une ligne vide)</small></label>
-                            <textarea id="txt" rows="9" maxlength="20000" required></textarea></div>
-                        <div><label for="img">Image <small>(facultative, redimensionnée automatiquement)</small></label>
+                        <div><label>Contenu de l'article <small>(titres, gras, listes, liens et images avec taille réglable)</small></label>
+                            <div id="ed"></div></div>
+                        <div><label for="img">Image principale <small>(en haut de l'article et sur la carte ; facultative)</small></label>
                             <input id="img" type="file" accept="image/*"></div>
                         <img id="prev" alt="" hidden>
+                        <div id="cw" hidden>
+                            <label for="imgw">Taille d'affichage de l'image principale : <output id="cwo">100 %</output></label>
+                            <input id="imgw" type="range" min="20" max="100" step="5" value="100">
+                            <label class="chk"><input type="checkbox" id="cardonly"> Afficher cette image uniquement sur la carte (pas en haut de l'article)</label>
+                        </div>
                         <button class="send" type="submit" id="go">Publier</button>
                         <p class="msg" id="msg" role="status"></p>
                     </form>
@@ -107,16 +120,27 @@
                             <div><label for="es">Secteur</label><select id="es"></select></div>
                             <div><label for="eauthor">Nom affiché</label><input id="eauthor" maxlength="80"></div>
                         </div>
+                        <div class="lv">
+                            <label>Langue de la version <small>(★ = langue principale, ✓ = traduction prête)</small></label>
+                            <div class="secs" id="elvbar" role="group" aria-label="Langue de la version"></div>
+                            <label for="emainlang">Langue principale de l'article</label>
+                            <select id="emainlang"><option value="fr">Français</option><option value="rn">Kirundi</option><option value="sw">Kiswahili</option><option value="en">English</option></select>
+                            <p class="hint">Rédigez l'article dans sa langue principale. Pour ajouter une traduction, cliquez sur une autre langue puis saisissez son titre et son contenu. Chaque lecteur voit la version de sa langue, sinon la version principale.</p>
+                        </div>
                         <div><label for="etitle">Titre</label><input id="etitle" maxlength="160" required></div>
-                        <div><label for="etxt">Texte <small>(séparez les paragraphes par une ligne vide)</small></label>
-                            <textarea id="etxt" rows="9" maxlength="20000" required></textarea></div>
+                        <div><label>Contenu de l'article</label><div id="eed"></div></div>
                         <div id="ecurbox" hidden>
                             <label>Image actuelle</label>
                             <img id="ecur" alt="" style="max-width:240px;border-radius:8px;display:block;margin:6px 0">
                             <label class="chk"><input type="checkbox" id="edelimg"> Supprimer cette image</label>
                         </div>
-                        <div><label for="eimg">Remplacer l'image <small>(facultatif)</small></label>
+                        <div><label for="eimg">Remplacer l'image principale <small>(facultatif)</small></label>
                             <input id="eimg" type="file" accept="image/*"></div>
+                        <div id="ecw" hidden>
+                            <label for="eimgw">Taille d'affichage de l'image principale : <output id="eimgwo">100 %</output></label>
+                            <input id="eimgw" type="range" min="20" max="100" step="5" value="100">
+                            <label class="chk"><input type="checkbox" id="ecardonly"> Afficher cette image uniquement sur la carte (pas en haut de l'article)</label>
+                        </div>
                         <button class="send" type="submit" id="esave">Enregistrer les modifications</button>
                         <button class="out" type="button" id="ecancel">Annuler</button>
                         <p class="msg" id="emsg" role="status"></p>
@@ -142,8 +166,11 @@
     </footer>
 
     <script src="scripts/data.js"></script>
+    <script src="scripts/lang-data.js"></script>
+    <script src="scripts/lang.js"></script>
     <script src="scripts/app.js"></script>
     <script src="scripts/gh.js"></script>
+    <script src="scripts/rich.js"></script>
     <script>
         (async () => {
             const $ = id => document.getElementById(id), { esc, today, cfg } = GH;
@@ -182,13 +209,61 @@
                 $("secnote").textContent = id ? "Secteur choisi : " + S[id] + ". Cliquez sur un autre secteur pour en changer." : "Aucun secteur choisi : le formulaire reste verrouillé.";
             };
             pick("");
+            const ed = Rich.create($("ed"), { articles: () => list });
+            const eed = Rich.create($("eed"), { articles: () => list.filter(a => a.id !== editing) });
+            /* versions linguistiques d'un article : une seule zone de titre + éditeur, on change de langue avec les boutons */
+            const versions = (bar, main, title, editor) => {
+                const blank = () => Object.fromEntries(LANGS.map(l => [l.c, { t: "", html: "" }]));
+                let vs = blank(), cur = "fr";
+                const filled = l => vs[l].t && vs[l].html;
+                const paint = () => { bar.innerHTML = LANGS.map(l => `<button type="button" class="chip" data-l="${l.c}" aria-pressed="${l.c === cur}">${l.n}${l.c === main.value ? " ★" : filled(l.c) ? " ✓" : ""}</button>`).join(""); };
+                const save = () => { vs[cur] = { t: title.value.trim(), html: editor.isEmpty() ? "" : editor.getHTML() }; };
+                const show = l => { save(); cur = l; title.value = vs[l].t; editor.setHTML(vs[l].html); paint(); };
+                bar.addEventListener("click", e => { const b = e.target.closest("[data-l]"); if (b) show(b.dataset.l); });
+                main.addEventListener("change", () => { save(); paint(); });
+                return {
+                    reset() { vs = blank(); main.value = "fr"; cur = "fr"; title.value = ""; editor.clear(); paint(); },
+                    load(it) {
+                        vs = blank(); const m = it.lang || "fr"; vs[m] = { t: it.t, html: it.html || Rich.fromText(it.txt) };
+                        Object.entries(it.tr || {}).forEach(([c, v]) => { if (vs[c] && v) vs[c] = { t: v.t || "", html: v.html || "" }; });
+                        main.value = m; cur = m; title.value = vs[m].t; editor.setHTML(vs[m].html); paint();
+                    },
+                    collect() {
+                        save(); const m = main.value;
+                        for (const l of LANGS) {
+                            const v = vs[l.c];
+                            if (l.c === m) { if (!v.t || !v.html) return { error: `La version principale (${l.n}) doit avoir un titre et un contenu.` }; }
+                            else if ((v.t || v.html) && !(v.t && v.html)) return { error: `La version ${l.n} est incomplète : titre et contenu sont requis (ou videz-la).` };
+                        }
+                        return { lang: m, main: vs[m], tr: Object.fromEntries(LANGS.filter(l => l.c !== m && vs[l.c].t && vs[l.c].html).map(l => [l.c, vs[l.c]])) };
+                    }
+                };
+            };
+            const V = versions($("lvbar"), $("mainlang"), $("title"), ed), EV = versions($("elvbar"), $("emainlang"), $("etitle"), eed);
+            V.reset();
+            const trImgs = it => [...Rich.imgPaths(it.html || ""), ...Object.values(it.tr || {}).flatMap(v => Rich.imgPaths(v.html || ""))];
+            const upTr = async (tr, id) => { const o = {}; for (const [l, v] of Object.entries(tr)) o[l] = { t: v.t, html: await uploadInline(v.html, id, v.t) }; return o; };
+            const slider = (inp, out) => $(inp).addEventListener("input", () => $(out).textContent = $(inp).value + " %");
+            slider("imgw", "cwo"); slider("eimgw", "eimgwo");
+            /* images insérées dans le texte : envoyées dans le dépôt, puis remplacées par leur adresse */
+            const uploadInline = async (html, id, title) => {
+                const d = document.createElement("div"); d.innerHTML = html; let n = 0;
+                for (const im of d.querySelectorAll("img")) {
+                    const s = im.getAttribute("src"); if (!s.startsWith("data:")) continue;
+                    const path = `images/actualites/${id}-${Date.now().toString(36)}${n++}.jpg`;
+                    await GH.putFile(path, s.split(",")[1], "Image d'article par @" + me.login + " : " + title);
+                    im.setAttribute("src", path);
+                }
+                return d.innerHTML;
+            };
             $("secs").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) pick(b.dataset.s); });
-            $("img").onchange = e => { const f = e.target.files[0]; $("prev").hidden = !f; if (f) $("prev").src = URL.createObjectURL(f); };
+            $("img").onchange = e => { const f = e.target.files[0]; $("prev").hidden = $("cw").hidden = !f; if (f) $("prev").src = URL.createObjectURL(f); };
+            $("eimg").onchange = () => { $("ecw").hidden = false; };
 
             /* ---- liste ---- */
             const render = () => {
                 $("list").innerHTML = list.length ? list.slice().sort((a, b) => (b.date + b.id).localeCompare(a.date + a.id)).map(a =>
-                    `<div class="row"><div><strong>${esc(a.t)}</strong><small>${esc(S[a.s] || a.s)} · ${esc(a.date)}${a.author ? " · " + esc(a.author) : ""}</small></div>
+                    `<div class="row"><div><strong>${esc(a.t)}</strong><small>${esc(S[a.s] || a.s)} · ${esc(a.date)}${a.author ? " · " + esc(a.author) : ""} · ${esc([a.lang || "fr", ...Object.keys(a.tr || {})].map(c => c.toUpperCase()).join("/"))}</small></div>
                     <div><a href="actualite.html?id=${encodeURIComponent(a.id)}" target="_blank" rel="noopener">Voir</a>${canEdit(a)
                         ? ` · <button class="out" data-edit="${esc(a.id)}" type="button">Modifier</button> <button class="del" data-del="${esc(a.id)}" type="button">Supprimer</button>`
                         : ' · <small style="display:inline">publiée par un autre administrateur</small>'}</div></div>`).join("")
@@ -201,18 +276,20 @@
             $("f").addEventListener("submit", async e => {
                 e.preventDefault();
                 if (!sector) return say("msg", "Choisissez d'abord un secteur de travail.", true);
-                const t = $("title").value.trim(), txt = $("txt").value.trim();
-                if (!t || !txt) return say("msg", "Le titre et le texte sont obligatoires.", true);
+                const c = V.collect(); if (c.error) return say("msg", c.error, true);
+                const t = c.main.t;
                 $("go").disabled = true; say("msg", "Publication en cours…");
                 try {
                     const id = Date.now().toString(36);
-                    const item = { id, s: sector, t, date: today(), txt, by: me.login, author: $("author").value.trim() || me.name };
+                    const html = await uploadInline(c.main.html, id, t), tr = await upTr(c.tr, id);
+                    const item = { id, s: sector, t, lang: c.lang, date: today(), html, txt: Rich.text(html), by: me.login, author: $("author").value.trim() || me.name };
+                    if (Object.keys(tr).length) item.tr = tr;
                     const file = $("img").files[0];
-                    if (file) { const path = `images/actualites/${id}.jpg`; await GH.putFile(path, await GH.resize(file), "Publication de @" + me.login + " : image « " + t + " »"); item.img = path; }
+                    if (file) { const path = `images/actualites/${id}.jpg`; await GH.putFile(path, await GH.resize(file), "Publication de @" + me.login + " : image « " + t + " »"); item.img = path; item.imgw = +$("imgw").value; if ($("cardonly").checked) item.cardonly = true; }
                     const { list: cur, sha } = await GH.readJson();
                     cur.unshift(item);
                     await GH.writeJson(cur, sha, "Publication de @" + me.login + " (" + S[sector] + ") : " + t);
-                    $("title").value = ""; $("txt").value = ""; $("img").value = ""; $("prev").hidden = true;
+                    V.reset(); $("img").value = ""; $("prev").hidden = true; $("cw").hidden = true; $("cardonly").checked = false; $("imgw").value = 100; $("cwo").textContent = "100 %";
                     list = cur; render();
                     say("msg", "Publication en ligne ✓ Elle sera visible sur le site dans environ une minute.");
                 } catch (err) { say("msg", err.message || "Échec de la publication.", true); }
@@ -227,8 +304,9 @@
                 if (be) {
                     const a = list.find(x => x.id === be.dataset.edit); if (!a || !canEdit(a)) return;
                     editing = a.id;
-                    $("es").value = a.s; $("eauthor").value = a.author || ""; $("etitle").value = a.t; $("etxt").value = a.txt || "";
-                    $("ecurbox").hidden = !a.img; if (a.img) $("ecur").src = a.img;
+                    $("es").value = a.s; $("eauthor").value = a.author || ""; EV.load(a);
+                    $("ecurbox").hidden = $("ecw").hidden = !a.img; if (a.img) $("ecur").src = a.img;
+                    $("ecardonly").checked = !!a.cardonly; $("eimgw").value = a.imgw || 100; $("eimgwo").textContent = (a.imgw || 100) + " %";
                     $("edelimg").checked = false; $("eimg").value = ""; say("emsg", "");
                     $("ef").hidden = false; $("ef").scrollIntoView({ behavior: "smooth", block: "start" });
                 } else if (bd) {
@@ -239,7 +317,8 @@
                         if (!it) throw new Error("Cette publication n'existe plus.");
                         if (!canEdit(it)) throw new Error("Vous ne pouvez supprimer que vos propres publications.");
                         await GH.writeJson(cur.filter(a => a.id !== it.id), sha, "Publication supprimée par @" + me.login + " : " + it.t);
-                        if (it.img) await GH.removeFile(it.img, "Suppression de l'image d'une publication");
+                        if (it.img && it.img.startsWith("images/actualites/")) await GH.removeFile(it.img, "Suppression de l'image d'une publication");
+                        for (const p of trImgs(it)) await GH.removeFile(p, "Suppression d'une image d'article");
                         if (editing === it.id) closeEdit();
                         list = cur.filter(a => a.id !== it.id); render();
                         say("msg", "Publication supprimée ✓");
@@ -248,21 +327,26 @@
             });
             $("ef").addEventListener("submit", async e => {
                 e.preventDefault();
-                const t = $("etitle").value.trim(), txt = $("etxt").value.trim();
-                if (!t || !txt) return say("emsg", "Le titre et le texte sont obligatoires.", true);
+                const c = EV.collect(); if (c.error) return say("emsg", c.error, true);
+                const t = c.main.t;
                 $("esave").disabled = true; say("emsg", "Enregistrement…");
                 try {
                     const { list: cur, sha } = await GH.readJson();
                     const it = cur.find(a => a.id === editing);
                     if (!it) throw new Error("Cette publication n'existe plus.");
                     if (!canEdit(it)) throw new Error("Vous ne pouvez modifier que vos propres publications.");
-                    const old = it.img, file = $("eimg").files[0];
-                    it.s = $("es").value; it.t = t; it.txt = txt; it.edited = today();
+                    const old = it.img, file = $("eimg").files[0], oldImgs = trImgs(it);
+                    it.lang = c.lang; it.html = await uploadInline(c.main.html, it.id, t); it.txt = Rich.text(it.html);
+                    const tr = await upTr(c.tr, it.id); if (Object.keys(tr).length) it.tr = tr; else delete it.tr;
+                    it.s = $("es").value; it.t = t; it.edited = today();
                     if ($("eauthor").value.trim()) it.author = $("eauthor").value.trim();
                     if (file) { const path = `images/actualites/${it.id}-${Date.now().toString(36)}.jpg`; await GH.putFile(path, await GH.resize(file), "Image modifiée par @" + me.login + " : " + t); it.img = path; }
                     else if ($("edelimg").checked) delete it.img;
+                    if (it.img) { it.imgw = +$("eimgw").value; if ($("ecardonly").checked) it.cardonly = true; else delete it.cardonly; } else { delete it.imgw; delete it.cardonly; }
                     await GH.writeJson(cur, sha, "Publication modifiée par @" + me.login + " : " + t);
-                    if (old && it.img !== old) await GH.removeFile(old, "Ancienne image remplacée");
+                    if (old && it.img !== old && old.startsWith("images/actualites/")) await GH.removeFile(old, "Ancienne image remplacée");
+                    const keep = new Set(trImgs(it));
+                    for (const p of oldImgs) if (!keep.has(p)) await GH.removeFile(p, "Image retirée de l'article");
                     list = cur; render(); closeEdit(); say("msg", "Modifications enregistrées ✓ Visibles sur le site dans environ une minute.");
                 } catch (err) { say("emsg", err.message || "Échec de l'enregistrement.", true); }
                 $("esave").disabled = false;
